@@ -8,6 +8,12 @@
  */
 
 $tm365_info = tm365_site_info();
+
+// On a service page, preselect that service in the enquiry form.
+$tm365_quote_url = tm365_contact_url();
+if ( is_singular( 'tm365_service' ) ) {
+	$tm365_quote_url = add_query_arg( 'service', rawurlencode( html_entity_decode( get_post_field( 'post_title' ), ENT_QUOTES, 'UTF-8' ) ), $tm365_quote_url );
+}
 $tm365_args = wp_parse_args(
 	$args,
 	array(
@@ -27,7 +33,7 @@ $tm365_args = wp_parse_args(
 		<?php tm365_the_icon( 'mail' ); ?>
 		<?php echo esc_html( $tm365_info['email'] ); ?>
 	</a>
-	<a class="tm-btn tm-btn--rainbow" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">
+	<a class="tm-btn tm-btn--rainbow" href="<?php echo esc_url( $tm365_quote_url . '#enquiry' ); ?>">
 		<?php esc_html_e( 'Contact Us', 'taylormade365' ); ?>
 		<?php tm365_the_icon( 'arrow-right', array( 'stroke' => 2 ) ); ?>
 	</a>

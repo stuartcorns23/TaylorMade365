@@ -54,7 +54,7 @@ function tm365_home_content() {
 			'image'     => tm365_image( 'hero-house.jpg' ),
 			'image_alt' => __( 'Modern house extension with large glass doors lit up at dusk', 'taylormade365' ),
 			'buttons'   => array(
-				array( 'label' => __( 'Get a Quote', 'taylormade365' ), 'url' => home_url( '/contact/' ), 'style' => 'primary' ),
+				array( 'label' => __( 'Get a Quote', 'taylormade365' ), 'url' => tm365_contact_url(), 'style' => 'primary' ),
 				array( 'label' => __( 'Our Services', 'taylormade365' ), 'url' => '#services', 'style' => 'outline' ),
 			),
 		),
@@ -144,7 +144,7 @@ function tm365_home_content() {
 			'title'     => __( 'Need a reliable property maintenance and building contractor?', 'taylormade365' ),
 			'text'      => __( 'Get in touch today for a free, no-obligation quote.', 'taylormade365' ),
 			'image'     => tm365_image( 'cta-tools.jpg' ),
-			'button'    => array( 'label' => __( 'Contact Us', 'taylormade365' ), 'url' => home_url( '/contact/' ) ),
+			'button'    => array( 'label' => __( 'Contact Us', 'taylormade365' ), 'url' => tm365_contact_url() ),
 		),
 	);
 }

@@ -150,3 +150,21 @@
 		}
 	} );
 } )();
+
+/**
+ * Contact form: move focus to the thank-you or error message after a submit,
+ * so screen readers announce it.
+ */
+( function () {
+	var notice = document.querySelector( '[data-tm-focus]' );
+	if ( ! notice ) {
+		return;
+	}
+	// Wait for load: the browser's own jump to #enquiry would otherwise reset
+	// focus. Scroll there ourselves too, as not every browser does after a POST.
+	window.addEventListener( 'load', function () {
+		var box = notice.closest( '#enquiry' ) || notice;
+		box.scrollIntoView( { block: 'start' } );
+		notice.focus( { preventScroll: true } );
+	} );
+} )();
