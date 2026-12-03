@@ -69,7 +69,7 @@ function tm365_primary_menu_fallback() {
 		array( 'label' => __( 'Home', 'taylormade365' ), 'url' => home_url( '/' ), 'current' => is_front_page() ),
 		array( 'label' => __( 'About', 'taylormade365' ), 'url' => home_url( '/about/' ) ),
 		array( 'label' => __( 'Services', 'taylormade365' ), 'url' => home_url( '/services/' ), 'current' => is_post_type_archive( 'tm365_service' ) || is_singular( 'tm365_service' ) ),
-		array( 'label' => __( 'Our Work', 'taylormade365' ), 'url' => home_url( '/our-work/' ) ),
+		array( 'label' => __( 'Our Work', 'taylormade365' ), 'url' => get_post_type_archive_link( 'tm365_project' ), 'current' => is_post_type_archive( 'tm365_project' ) || is_singular( 'tm365_project' ) ),
 		array( 'label' => __( 'Contact', 'taylormade365' ), 'url' => home_url( '/contact/' ) ),
 	);
 
@@ -86,3 +86,26 @@ function tm365_primary_menu_fallback() {
 	}
 	echo '</ul>';
 }
+
+/**
+ * Highlight the Services or Our Work menu item on their single pages too,
+ * when the menu is built in Appearance > Menus.
+ *
+ * @param string[] $classes Menu item classes.
+ * @param WP_Post  $item    Menu item.
+ * @return string[]
+ */
+function tm365_menu_current_section( $classes, $item ) {
+	foreach ( array( 'tm365_service', 'tm365_project' ) as $post_type ) {
+		if ( ! is_singular( $post_type ) ) {
+			continue;
+		}
+		$archive = get_post_type_archive_link( $post_type );
+		if ( $archive && untrailingslashit( $item->url ) === untrailingslashit( $archive ) ) {
+			$classes[] = 'current-menu-ancestor';
+			$classes[] = 'current-menu-item';
+		}
+	}
+	return array_unique( $classes );
+}
+add_filter( 'nav_menu_css_class', 'tm365_menu_current_section', 10, 2 );
