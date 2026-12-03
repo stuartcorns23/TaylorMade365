@@ -1,0 +1,125 @@
+/*
+ * Block editor styles: makes the editor look like the dark site so pages are
+ * written against the real colours. WordPress scopes these to the editor
+ * canvas (.editor-styles-wrapper) automatically.
+ */
+
+body {
+	background: #0b0c0f;
+	color: #c9ccd3;
+	font-family: "Outfit", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	font-size: 1.08rem;
+	line-height: 1.7;
+}
+
+.wp-block {
+	max-width: 780px;
+}
+
+.wp-block[data-align="wide"] {
+	max-width: 1240px;
+}
+
+.wp-block[data-align="full"] {
+	max-width: none;
+}
+
+.editor-post-title__input,
+.wp-block-post-title,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	color: #fff;
+	line-height: 1.2;
+}
+
+.editor-post-title__input,
+.wp-block-post-title {
+	font-size: 2.6rem;
+	font-weight: 700;
+}
+
+h2 {
+	font-size: 1.75rem;
+}
+
+h3 {
+	font-size: 1.35rem;
+}
+
+h4 {
+	font-size: 1.15rem;
+}
+
+strong {
+	color: #fff;
+}
+
+a {
+	color: #fff;
+	text-decoration-color: #1e9bff;
+	text-underline-offset: 3px;
+}
+
+blockquote,
+.wp-block-quote {
+	padding: 24px 28px;
+	border-left: 5px solid #ffe21a;
+	border-radius: 10px;
+	background: #111317;
+	color: #fff;
+}
+
+.wp-block-pullquote {
+	border-top: 4px solid #ffe21a;
+	border-bottom: 4px solid #1e9bff;
+	color: #fff;
+}
+
+.wp-block-button:not(.is-style-outline) .wp-block-button__link:not(.has-background) {
+	background: linear-gradient(90deg, #ff2a4d 0%, #ff9a1f 25%, #ffe21a 45%, #3fd15a 65%, #1e9bff 100%);
+	color: #fff;
+}
+
+.wp-block-button__link {
+	border-radius: 10px;
+	font-weight: 600;
+}
+
+.wp-block-button.is-style-outline .wp-block-button__link {
+	border-radius: 999px;
+	color: #fff;
+}
+
+.wp-block-table th,
+.wp-block-table td {
+	padding: 14px 18px;
+	border-color: rgba(255, 255, 255, 0.12);
+}
+
+.wp-block-table thead th {
+	background: #16181d;
+	color: #fff;
+}
+
+.wp-block-table.is-style-stripes tbody tr:nth-child(odd) {
+	background: rgba(255, 255, 255, 0.045);
+}
+
+.wp-block-separator {
+	border-color: #c9ccd3;
+}
+
+figcaption,
+.wp-element-caption {
+	color: rgba(201, 204, 211, 0.75);
+}
+
+code,
+pre {
+	background: #16181d;
+	color: #fff;
+}

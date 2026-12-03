@@ -109,3 +109,32 @@ function tm365_menu_current_section( $classes, $item ) {
 	return array_unique( $classes );
 }
 add_filter( 'nav_menu_css_class', 'tm365_menu_current_section', 10, 2 );
+
+/**
+ * Breadcrumb trail for the current page: Home, any parent pages, then the
+ * page itself. In the format template-parts/page-hero.php expects.
+ *
+ * @param int|WP_Post|null $post Page. Defaults to the current post.
+ * @return array[]
+ */
+function tm365_page_crumbs( $post = null ) {
+	$post   = get_post( $post );
+	$crumbs = array(
+		array( 'label' => __( 'Home', 'taylormade365' ), 'url' => home_url( '/' ) ),
+	);
+
+	if ( ! $post ) {
+		return $crumbs;
+	}
+
+	foreach ( array_reverse( get_post_ancestors( $post ) ) as $ancestor ) {
+		$crumbs[] = array(
+			'label' => get_the_title( $ancestor ),
+			'url'   => get_permalink( $ancestor ),
+		);
+	}
+
+	$crumbs[] = array( 'label' => get_the_title( $post ), 'url' => '' );
+
+	return $crumbs;
+}
