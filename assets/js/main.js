@@ -168,3 +168,30 @@
 		notice.focus( { preventScroll: true } );
 	} );
 } )();
+
+/**
+ * Blog posts: "Copy link" share button.
+ */
+( function () {
+	document.querySelectorAll( '[data-tm-copy]' ).forEach( function ( button ) {
+		var status = button.parentNode.querySelector( '.tm-share__status' );
+		var timer;
+		button.addEventListener( 'click', function () {
+			var url = button.getAttribute( 'data-tm-copy' );
+			var done = function () {
+				if ( status ) {
+					status.textContent = button.getAttribute( 'data-copied' );
+					clearTimeout( timer );
+					timer = setTimeout( function () {
+						status.textContent = '';
+					}, 2000 );
+				}
+			};
+			if ( navigator.clipboard && window.isSecureContext ) {
+				navigator.clipboard.writeText( url ).then( done );
+			} else {
+				window.prompt( '', url );
+			}
+		} );
+	} );
+} )();

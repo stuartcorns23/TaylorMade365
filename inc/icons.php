@@ -41,11 +41,18 @@ function tm365_icon_paths() {
 		'arrow-right'  => '<path d="M4 12h16"/><path d="m14 6 6 6-6 6"/>',
 		'menu'         => '<path d="M3 6h18M3 12h18M3 18h18"/>',
 		'close'        => '<path d="M5 5l14 14M19 5 5 19"/>',
+		'arrow-left'   => '<path d="M20 12H4"/><path d="m10 6-6 6 6 6"/>',
+		'calendar'     => '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+		'folder'       => '<path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/>',
+		'search'       => '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
+		'link'         => '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/>',
 
 		// Social.
 		'facebook'     => '<path d="M14.5 8H16V5h-2a4 4 0 0 0-4 4v2H8v3h2v7h3v-7h2.2l.5-3H13V9a1 1 0 0 1 1-1z"/>',
 		'instagram'    => '<rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".6"/>',
 		'x'            => '<path d="M5 4h4l10 16h-4z"/><path d="M19 4l-6 6.8M5 20l6-6.8"/>',
+		'linkedin'     => '<rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M8 10.5V16M8 7.6v.1M11.5 16v-5.5M11.5 13a2.5 2.5 0 0 1 5 0v3"/>',
+		'whatsapp'     => '<path d="M4 20l1.2-4.1A8.3 8.3 0 1 1 8.4 19z"/><path d="M9 8.6c0 3.3 3 6.4 6.4 6.4l1-1.3-1.9-1-1 .8a5 5 0 0 1-2.2-2.2l.8-1-1-1.9z"/>',
 	);
 }
 
