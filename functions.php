@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TM365_VERSION', '1.2.1' );
+define( 'TM365_VERSION', '1.3.0' );
 
 require get_template_directory() . '/inc/icons.php';
 require get_template_directory() . '/inc/template-tags.php';
@@ -36,6 +36,45 @@ function tm365_setup() {
 			'flex-width'  => true,
 		)
 	);
+
+	// Block editor: wide/full-width blocks, responsive video embeds, the brand
+	// colours and rainbow gradient, and a dark editor that matches the site.
+	add_theme_support( 'align-wide' );
+	add_theme_support( 'responsive-embeds' );
+	add_theme_support(
+		'editor-color-palette',
+		array(
+			array( 'name' => __( 'White', 'taylormade365' ), 'slug' => 'tm-white', 'color' => '#ffffff' ),
+			array( 'name' => __( 'Light grey', 'taylormade365' ), 'slug' => 'tm-muted', 'color' => '#c9ccd3' ),
+			array( 'name' => __( 'Charcoal', 'taylormade365' ), 'slug' => 'tm-charcoal', 'color' => '#16181d' ),
+			array( 'name' => __( 'Black', 'taylormade365' ), 'slug' => 'tm-black', 'color' => '#0b0c0f' ),
+			array( 'name' => __( 'Red', 'taylormade365' ), 'slug' => 'tm-red', 'color' => '#ff2a4d' ),
+			array( 'name' => __( 'Orange', 'taylormade365' ), 'slug' => 'tm-orange', 'color' => '#ff9a1f' ),
+			array( 'name' => __( 'Yellow', 'taylormade365' ), 'slug' => 'tm-yellow', 'color' => '#ffe21a' ),
+			array( 'name' => __( 'Green', 'taylormade365' ), 'slug' => 'tm-green', 'color' => '#3fd15a' ),
+			array( 'name' => __( 'Blue', 'taylormade365' ), 'slug' => 'tm-blue', 'color' => '#1e9bff' ),
+		)
+	);
+	add_theme_support(
+		'editor-gradient-presets',
+		array(
+			array(
+				'name'     => __( 'Rainbow', 'taylormade365' ),
+				'slug'     => 'tm-rainbow',
+				'gradient' => 'linear-gradient(90deg, #ff2a4d 0%, #ff9a1f 25%, #ffe21a 45%, #3fd15a 65%, #1e9bff 100%)',
+			),
+		)
+	);
+	add_theme_support( 'editor-styles' );
+	add_editor_style(
+		array(
+			'https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap',
+			'assets/css/editor.css',
+		)
+	);
+
+	// Pages: the excerpt becomes the intro text under the title in the page hero.
+	add_post_type_support( 'page', 'excerpt' );
 
 	register_nav_menus(
 		array(
