@@ -103,18 +103,77 @@ function tm365_contact_url( $fragment = '' ) {
  */
 function tm365_is_contact_page() {
 	$page = tm365_contact_page();
-	return ( $page && is_page( $page->ID ) ) || is_page_template( 'page-contact.php' );
+	return ( $page && is_page( $page->ID ) ) || is_page_template( 'page-contact.php' ) || tm365_contact_is_fallback();
 }
+
+/**
+ * Whether this request is /contact/ on a site with no published contact page
+ * (for example the page is still a draft, or is in the bin). The theme then
+ * shows the contact template itself instead of a "Nothing found" page, so the
+ * quote buttons never lead to a dead end.
+ *
+ * @return bool
+ */
+function tm365_contact_is_fallback() {
+	global $wp;
+	static $result = null;
+	if ( null !== $result ) {
+		return $result;
+	}
+	if ( ! did_action( 'wp' ) ) {
+		return false; // Too early to know; don't cache.
+	}
+	$path   = isset( $wp->request ) ? trim( (string) $wp->request, '/' ) : '';
+	$result = is_404() && 'contact' === $path && ! tm365_contact_page();
+	return $result;
+}
+
+/**
+ * Serve the fallback contact page with a 200 status and the right title.
+ */
+function tm365_contact_fallback_setup() {
+	if ( ! tm365_contact_is_fallback() ) {
+		return;
+	}
+	global $wp_query;
+	$wp_query->is_404 = false;
+	status_header( 200 );
+
+	add_filter(
+		'template_include',
+		function () {
+			return get_template_directory() . '/page-contact.php';
+		},
+		99
+	);
+	add_filter(
+		'document_title_parts',
+		function ( $parts ) {
+			$parts['title'] = __( 'Contact', 'taylormade365' );
+			return $parts;
+		}
+	);
+	add_filter(
+		'body_class',
+		function ( $classes ) {
+			$classes   = array_diff( $classes, array( 'error404' ) );
+			$classes[] = 'page-template-page-contact';
+			return $classes;
+		}
+	);
+}
+add_action( 'template_redirect', 'tm365_contact_fallback_setup', 0 );
 
 /**
  * Create a published "Contact" page using the Contact template the first time
  * the theme runs, unless the site already has one.
  */
 function tm365_ensure_contact_page() {
-	if ( get_option( 'tm365_contact_page_checked' ) ) {
+	// Versioned so sites that ran 1.2.0 (which could skip this) check again.
+	if ( get_option( 'tm365_contact_page_checked' ) === TM365_VERSION ) {
 		return;
 	}
-	update_option( 'tm365_contact_page_checked', 1 );
+	update_option( 'tm365_contact_page_checked', TM365_VERSION );
 
 	if ( tm365_contact_page() || get_page_by_path( 'contact' ) ) {
 		return;

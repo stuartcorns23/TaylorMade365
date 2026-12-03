@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TM365_VERSION', '1.2.0' );
+define( 'TM365_VERSION', '1.2.1' );
 
 require get_template_directory() . '/inc/icons.php';
 require get_template_directory() . '/inc/template-tags.php';
