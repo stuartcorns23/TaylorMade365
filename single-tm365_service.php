@@ -8,13 +8,13 @@
 get_header();
 
 $tm365_home = tm365_home_content();
-$tm365_info = tm365_site_info();
 
 while ( have_posts() ) :
 	the_post();
 
 	$tm365_archive_url = get_post_type_archive_link( 'tm365_service' );
 	$tm365_others      = tm365_get_services( array( 'post__not_in' => array( get_the_ID() ) ) );
+	$tm365_projects    = tm365_get_projects_for_service( get_the_ID(), array( 'posts_per_page' => 3 ) );
 
 	get_template_part(
 		'template-parts/page-hero',
@@ -40,22 +40,7 @@ while ( have_posts() ) :
 			</article>
 
 			<aside class="tm-service-single__aside">
-				<div class="tm-quote-box">
-					<h2 class="tm-quote-box__title"><?php esc_html_e( 'Get a free quote', 'taylormade365' ); ?></h2>
-					<p class="tm-quote-box__text"><?php esc_html_e( 'Tell us about your project and we will get back to you with a free, no-obligation quote.', 'taylormade365' ); ?></p>
-					<a class="tm-quote-box__phone" href="<?php echo esc_attr( tm365_tel( $tm365_info['phone'] ) ); ?>">
-						<?php tm365_the_icon( 'phone' ); ?>
-						<strong><?php echo esc_html( $tm365_info['phone'] ); ?></strong>
-					</a>
-					<a class="tm-quote-box__email" href="mailto:<?php echo esc_attr( $tm365_info['email'] ); ?>">
-						<?php tm365_the_icon( 'mail' ); ?>
-						<?php echo esc_html( $tm365_info['email'] ); ?>
-					</a>
-					<a class="tm-btn tm-btn--rainbow" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">
-						<?php esc_html_e( 'Contact Us', 'taylormade365' ); ?>
-						<?php tm365_the_icon( 'arrow-right', array( 'stroke' => 2 ) ); ?>
-					</a>
-				</div>
+				<?php get_template_part( 'template-parts/quote-box' ); ?>
 
 				<?php if ( $tm365_others ) : ?>
 					<nav class="tm-service-list" aria-label="<?php esc_attr_e( 'Other services', 'taylormade365' ); ?>">
@@ -76,6 +61,34 @@ while ( have_posts() ) :
 			</aside>
 		</div>
 	</section>
+
+	<?php if ( $tm365_projects ) : ?>
+		<section class="tm-section tm-related-projects">
+			<div class="tm-container">
+				<div class="tm-related-projects__head">
+					<h2 class="tm-related-projects__title">
+						<?php
+						/* translators: %s: service name. */
+						echo esc_html( sprintf( __( 'Recent %s projects', 'taylormade365' ), get_the_title() ) );
+						?>
+					</h2>
+					<a class="tm-link-arrow" href="<?php echo esc_url( tm365_projects_url( get_the_ID() ) ); ?>">
+						<?php esc_html_e( 'See more of our work', 'taylormade365' ); ?>
+						<?php tm365_the_icon( 'arrow-right', array( 'stroke' => 2 ) ); ?>
+					</a>
+				</div>
+				<ul class="tm-project-cards">
+					<?php
+					foreach ( $tm365_projects as $post ) : // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+						setup_postdata( $post );
+						get_template_part( 'template-parts/projects/card', null, array( 'heading' => 'h3' ) );
+					endforeach;
+					wp_reset_postdata();
+					?>
+				</ul>
+			</div>
+		</section>
+	<?php endif; ?>
 	<?php
 endwhile;
 

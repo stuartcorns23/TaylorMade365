@@ -78,12 +78,14 @@ function tm365_register_services() {
 add_action( 'init', 'tm365_register_services' );
 
 /**
- * Flush rewrite rules when the theme is switched on, so /services/ works
+ * Flush rewrite rules when the theme is switched on, so /services/ and /our-work/ work
  * straight away without visiting Settings > Permalinks.
  */
 function tm365_services_flush_rewrites() {
 	tm365_register_services();
+	tm365_register_projects();
 	flush_rewrite_rules();
+	update_option( 'tm365_rewrite_version', TM365_VERSION );
 }
 add_action( 'after_switch_theme', 'tm365_services_flush_rewrites' );
 
