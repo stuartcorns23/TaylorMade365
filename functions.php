@@ -14,6 +14,7 @@ define( 'TM365_VERSION', '1.0.0' );
 require get_template_directory() . '/inc/icons.php';
 require get_template_directory() . '/inc/template-tags.php';
 require get_template_directory() . '/inc/home-content.php';
+require get_template_directory() . '/inc/services.php';
 
 /**
  * Theme supports and menus.

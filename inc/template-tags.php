@@ -66,16 +66,16 @@ function tm365_logo( $layout = 'stacked' ) {
  */
 function tm365_primary_menu_fallback() {
 	$items = array(
-		array( 'label' => __( 'Home', 'taylormade365' ), 'url' => home_url( '/' ) ),
+		array( 'label' => __( 'Home', 'taylormade365' ), 'url' => home_url( '/' ), 'current' => is_front_page() ),
 		array( 'label' => __( 'About', 'taylormade365' ), 'url' => home_url( '/about/' ) ),
-		array( 'label' => __( 'Services', 'taylormade365' ), 'url' => home_url( '/services/' ) ),
+		array( 'label' => __( 'Services', 'taylormade365' ), 'url' => home_url( '/services/' ), 'current' => is_post_type_archive( 'tm365_service' ) || is_singular( 'tm365_service' ) ),
 		array( 'label' => __( 'Our Work', 'taylormade365' ), 'url' => home_url( '/our-work/' ) ),
 		array( 'label' => __( 'Contact', 'taylormade365' ), 'url' => home_url( '/contact/' ) ),
 	);
 
 	echo '<ul id="primary-menu" class="tm-nav__list">';
-	foreach ( $items as $i => $item ) {
-		$current = ( 0 === $i && is_front_page() ) ? ' current-menu-item' : '';
+	foreach ( $items as $item ) {
+		$current = ! empty( $item['current'] ) ? ' current-menu-item' : '';
 		printf(
 			'<li class="menu-item%1$s"><a href="%2$s"%3$s>%4$s</a></li>',
 			esc_attr( $current ),
