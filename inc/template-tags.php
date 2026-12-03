@@ -70,7 +70,7 @@ function tm365_primary_menu_fallback() {
 		array( 'label' => __( 'About', 'taylormade365' ), 'url' => home_url( '/about/' ) ),
 		array( 'label' => __( 'Services', 'taylormade365' ), 'url' => home_url( '/services/' ), 'current' => is_post_type_archive( 'tm365_service' ) || is_singular( 'tm365_service' ) ),
 		array( 'label' => __( 'Our Work', 'taylormade365' ), 'url' => get_post_type_archive_link( 'tm365_project' ), 'current' => is_post_type_archive( 'tm365_project' ) || is_singular( 'tm365_project' ) ),
-		array( 'label' => __( 'Contact', 'taylormade365' ), 'url' => home_url( '/contact/' ) ),
+		array( 'label' => __( 'Contact', 'taylormade365' ), 'url' => tm365_contact_url(), 'current' => tm365_is_contact_page() ),
 	);
 
 	echo '<ul id="primary-menu" class="tm-nav__list">';
