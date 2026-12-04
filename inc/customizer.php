@@ -149,6 +149,17 @@ function tm365_customizer_fields() {
 			'fields'      => array(),
 		),
 
+		'news'     => array(
+			'title'       => __( 'Latest News (homepage)', 'taylormade365' ),
+			'description' => __( 'Shows the three newest blog posts on the homepage. Leave the main heading empty to hide the section. It is also hidden until the first post is published.', 'taylormade365' ),
+			'fields'      => array(
+				'news_eyebrow' => array( 'label' => __( 'Small heading', 'taylormade365' ), 'type' => 'text', 'default' => __( 'News & Advice', 'taylormade365' ) ),
+				'news_title'   => array( 'label' => __( 'Main heading', 'taylormade365' ), 'type' => 'text', 'default' => __( 'Latest From the Blog', 'taylormade365' ) ),
+				'news_text'    => array( 'label' => __( 'Intro text', 'taylormade365' ), 'type' => 'textarea', 'default' => __( 'Project updates, home improvement tips and news from the Taylormade365 team.', 'taylormade365' ) ),
+				'news_button'  => array( 'label' => __( 'Button text', 'taylormade365' ), 'type' => 'text', 'default' => __( 'View all posts', 'taylormade365' ), 'description' => __( 'Links to the Posts page. Leave empty to hide the button.', 'taylormade365' ) ),
+			),
+		),
+
 		'cta'      => array(
 			'title'       => __( 'Call to Action Banner', 'taylormade365' ),
 			'description' => __( 'The banner near the bottom of most pages.', 'taylormade365' ),

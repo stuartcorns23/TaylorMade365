@@ -3523,3 +3523,25 @@ textarea.tm-field__input {
 		width: 100%;
 	}
 }
+
+/* Homepage: latest news */
+
+.tm-home-news {
+	padding: 72px 0 80px;
+}
+
+.tm-home-news__more {
+	display: flex;
+	justify-content: center;
+	margin-top: 40px;
+}
+
+@media (max-width: 640px) {
+	.tm-home-news {
+		padding: 48px 0 56px;
+	}
+
+	.tm-home-news__more .tm-btn {
+		width: 100%;
+	}
+}
