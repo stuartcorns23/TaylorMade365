@@ -42,22 +42,16 @@ while ( have_posts() ) :
 			<aside class="tm-service-single__aside">
 				<?php get_template_part( 'template-parts/quote-box' ); ?>
 
-				<?php if ( $tm365_others ) : ?>
-					<nav class="tm-service-list" aria-label="<?php esc_attr_e( 'Other services', 'taylormade365' ); ?>">
-						<h2 class="tm-service-list__title"><?php esc_html_e( 'Other services', 'taylormade365' ); ?></h2>
-						<ul>
-							<?php foreach ( $tm365_others as $tm365_other ) : ?>
-								<li>
-									<a href="<?php echo esc_url( get_permalink( $tm365_other ) ); ?>">
-										<span class="tm-service-list__icon"><?php tm365_the_icon( tm365_service_icon( $tm365_other ), array( 'gradient' => true, 'stroke' => 1.6 ) ); ?></span>
-										<span><?php echo esc_html( get_the_title( $tm365_other ) ); ?></span>
-										<?php tm365_the_icon( 'arrow-right', array( 'stroke' => 2, 'class' => 'tm-service-list__arrow' ) ); ?>
-									</a>
-								</li>
-							<?php endforeach; ?>
-						</ul>
-					</nav>
-				<?php endif; ?>
+				<?php
+				get_template_part(
+					'template-parts/services/list',
+					null,
+					array(
+						'title'    => __( 'Other services', 'taylormade365' ),
+						'services' => $tm365_others,
+					)
+				);
+				?>
 			</aside>
 		</div>
 	</section>

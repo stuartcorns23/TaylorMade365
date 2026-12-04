@@ -2,7 +2,8 @@
 /**
  * Template Name: With Sidebar
  *
- * Page hero, then the content with the "Get a free quote" box alongside.
+ * Same as the default page template (content with the quote box and services
+ * list alongside). Kept so pages already set to it keep working.
  *
  * @package TaylorMade365
  */
