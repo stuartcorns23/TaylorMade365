@@ -148,6 +148,14 @@ function tm365_home_content() {
 
 		'values'   => tm365_mod_tiles( 'value', 4 ),
 
+		'news'     => array(
+			'eyebrow' => tm365_mod( 'news_eyebrow' ),
+			'title'   => tm365_mod( 'news_title' ),
+			'text'    => tm365_mod( 'news_text' ),
+			'button'  => tm365_mod( 'news_button' ),
+			'count'   => 3,
+		),
+
 		'cta'      => array(
 			'title'  => tm365_mod( 'cta_title' ),
 			'text'   => tm365_mod( 'cta_text' ),
