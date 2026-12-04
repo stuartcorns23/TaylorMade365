@@ -79,32 +79,10 @@ function tm365_customizer_fields() {
 	};
 
 	$sections = array(
-		'contact'  => array(
-			'title'       => __( 'Contact Details', 'taylormade365' ),
-			'description' => __( 'Shown in the header, footer, contact page and quote boxes.', 'taylormade365' ),
-			'fields'      => array(
-				'phone'         => array( 'label' => __( 'Phone number', 'taylormade365' ), 'type' => 'text', 'default' => '01902 288326' ),
-				'phone_tagline' => array( 'label' => __( 'Text under the phone number in the header', 'taylormade365' ), 'type' => 'text', 'default' => __( 'Get a free quote today', 'taylormade365' ) ),
-				'email'         => array( 'label' => __( 'Email address', 'taylormade365' ), 'type' => 'email', 'default' => 'info@taylormade365.co.uk' ),
-				'location'      => array( 'label' => __( 'Location', 'taylormade365' ), 'type' => 'text', 'default' => __( 'Wolverhampton, West Midlands', 'taylormade365' ) ),
-			),
-		),
-
-		'social'   => array(
-			'title'       => __( 'Social Links', 'taylormade365' ),
-			'description' => __( 'Full profile addresses, such as https://www.facebook.com/yourpage. Leave a box empty to hide that icon.', 'taylormade365' ),
-			'fields'      => array(
-				'social_facebook'  => array( 'label' => 'Facebook', 'type' => 'url', 'default' => '#' ),
-				'social_instagram' => array( 'label' => 'Instagram', 'type' => 'url', 'default' => '#' ),
-				'social_x'         => array( 'label' => 'X (Twitter)', 'type' => 'url', 'default' => '#' ),
-				'social_linkedin'  => array( 'label' => 'LinkedIn', 'type' => 'url', 'default' => '' ),
-				'social_whatsapp'  => array( 'label' => 'WhatsApp', 'type' => 'url', 'default' => '', 'description' => __( 'For example https://wa.me/447700900000', 'taylormade365' ) ),
-			),
-		),
-
 		'footer'   => array(
-			'title'  => __( 'Footer', 'taylormade365' ),
+			'title'  => __( 'Header & Footer', 'taylormade365' ),
 			'fields' => array(
+				'phone_tagline'   => array( 'label' => __( 'Text under the phone number in the header', 'taylormade365' ), 'type' => 'text', 'default' => __( 'Get a free quote today', 'taylormade365' ) ),
 				'footer_script'   => array( 'label' => __( 'Handwritten slogan', 'taylormade365' ), 'type' => 'text', 'default' => __( 'Building better tomorrows', 'taylormade365' ) ),
 				'copyright_name'  => array( 'label' => __( 'Copyright name', 'taylormade365' ), 'type' => 'text', 'default' => 'Taylormade365', 'description' => __( 'Shown after the © and the current year.', 'taylormade365' ) ),
 				'tagline'         => array( 'label' => __( 'Footer tagline', 'taylormade365' ), 'type' => 'text', 'default' => __( 'Property Maintenance & Building Contractors', 'taylormade365' ) ),
@@ -185,25 +163,13 @@ function tm365_customizer_fields() {
 
 		'contact_page' => array(
 			'title'       => __( 'Contact Page', 'taylormade365' ),
-			'description' => __( 'Phone, email and location come from Contact Details.', 'taylormade365' ),
+			'description' => __( 'Phone, email, address and opening hours come from the Business Details plugin.', 'taylormade365' ),
 			'fields'      => array(
 				'contact_eyebrow'    => array( 'label' => __( 'Small heading', 'taylormade365' ), 'type' => 'text', 'default' => __( 'Contact Us', 'taylormade365' ) ),
 				'contact_title'      => array( 'label' => __( 'Main heading', 'taylormade365' ), 'type' => 'text', 'default' => __( 'Get Your Free Quote', 'taylormade365' ) ),
 				'contact_text'       => array( 'label' => __( 'Intro text', 'taylormade365' ), 'type' => 'textarea', 'default' => __( 'Tell us a little about your property and the work you need, and we will get back to you within one working day. No obligation, no hard sell.', 'taylormade365' ) ),
 				'contact_form_title' => array( 'label' => __( 'Form heading', 'taylormade365' ), 'type' => 'text', 'default' => __( 'Send us an enquiry', 'taylormade365' ) ),
 				'contact_form_text'  => array( 'label' => __( 'Form note', 'taylormade365' ), 'type' => 'text', 'default' => __( 'Fields marked * are required.', 'taylormade365' ) ),
-				'contact_hours'      => array(
-					'label'       => __( 'Opening hours', 'taylormade365' ),
-					'type'        => 'lines',
-					'description' => __( 'One row per line, with the days and times split by a | character. For example: Saturday | 9:00am – 1:00pm', 'taylormade365' ),
-					'default'     => $lines(
-						array(
-							__( 'Monday to Friday', 'taylormade365' ) . ' | ' . __( '8:00am – 6:00pm', 'taylormade365' ),
-							__( 'Saturday', 'taylormade365' ) . ' | ' . __( '9:00am – 1:00pm', 'taylormade365' ),
-							__( 'Sunday', 'taylormade365' ) . ' | ' . __( 'Closed', 'taylormade365' ),
-						)
-					),
-				),
 				'contact_area_title' => array( 'label' => __( 'Areas heading', 'taylormade365' ), 'type' => 'text', 'default' => __( 'Areas we cover', 'taylormade365' ) ),
 				'contact_area_text'  => array( 'label' => __( 'Areas text', 'taylormade365' ), 'type' => 'textarea', 'default' => __( 'Based in Wolverhampton, we work with homeowners, landlords and businesses across the West Midlands, including:', 'taylormade365' ) ),
 				'contact_towns'      => array(
@@ -406,7 +372,7 @@ function tm365_customize_register( $wp_customize ) {
 		'tm365_theme',
 		array(
 			'title'       => __( 'Taylor Made 365', 'taylormade365' ),
-			'description' => __( 'Contact details, homepage copy, banners and colours. The logo is under Site Identity, and menus under Menus.', 'taylormade365' ),
+			'description' => __( 'Homepage copy, banners, footer and colours. Phone, email, address, opening hours and social links are managed in the Business Details plugin. The logo is under Site Identity, and menus under Menus.', 'taylormade365' ),
 			'priority'    => 25,
 		)
 	);

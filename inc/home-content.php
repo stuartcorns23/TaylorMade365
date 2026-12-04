@@ -3,9 +3,9 @@
  * Site and homepage content.
  *
  * Every piece of homepage copy is read here, grouped by section, and the
- * template parts in template-parts/home/ only read from these arrays. The
- * values come from Appearance > Customize > Taylor Made 365 (see
- * inc/customizer.php), which holds the original copy as defaults.
+ * template parts in template-parts/home/ only read from these arrays. Copy
+ * comes from Appearance > Customize > Taylor Made 365 (see inc/customizer.php),
+ * and contact details from the Business Details plugin.
  *
  * @package TaylorMade365
  */
@@ -15,35 +15,23 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Business details used across header, footer and CTAs.
+ * Business details used across header, footer and CTAs. Contact details and
+ * social links come from the Business Details plugin (inc/business-details.php).
  *
  * @return array
  */
 function tm365_site_info() {
-	$socials = array();
-	$labels  = array(
-		'facebook'  => 'Facebook',
-		'instagram' => 'Instagram',
-		'x'         => 'X',
-		'linkedin'  => 'LinkedIn',
-		'whatsapp'  => 'WhatsApp',
-	);
-	foreach ( $labels as $icon => $label ) {
-		$url = tm365_mod_url( 'social_' . $icon );
-		if ( '' !== $url ) {
-			$socials[] = array( 'icon' => $icon, 'label' => $label, 'url' => $url );
-		}
-	}
-
 	return array(
-		'phone'          => tm365_mod( 'phone' ),
+		'phone'          => tm365_bd_detail( 'phone' ),
+		'mobile'         => tm365_bd( 'mobile' ),
 		'phone_tagline'  => tm365_mod( 'phone_tagline' ),
-		'email'          => tm365_mod( 'email' ),
-		'location'       => tm365_mod( 'location' ),
+		'email'          => tm365_bd_detail( 'email' ),
+		'location'       => tm365_bd_detail( 'location' ),
+		'address'        => tm365_bd_address_lines(),
 		'tagline'        => tm365_mod( 'tagline' ),
 		'footer_script'  => tm365_mod( 'footer_script' ),
 		'copyright_name' => tm365_mod( 'copyright_name' ),
-		'socials'        => $socials,
+		'socials'        => tm365_bd_socials(),
 		'legal_links'    => tm365_legal_links(),
 	);
 }

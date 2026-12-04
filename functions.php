@@ -14,6 +14,7 @@ define( 'TM365_VERSION', '1.5.0' );
 require get_template_directory() . '/inc/icons.php';
 require get_template_directory() . '/inc/template-tags.php';
 require get_template_directory() . '/inc/customizer.php';
+require get_template_directory() . '/inc/business-details.php';
 require get_template_directory() . '/inc/home-content.php';
 require get_template_directory() . '/inc/services.php';
 require get_template_directory() . '/inc/projects.php';
