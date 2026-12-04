@@ -20,32 +20,36 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Contact page copy. Like tm365_home_content(), change this function to make
- * the page dynamic later; the template only reads this array.
+ * Contact page copy, from Appearance > Customize > Taylor Made 365 > Contact
+ * Page. The template only reads this array.
  *
  * @return array
  */
 function tm365_contact_content() {
+	$hours = array();
+	foreach ( tm365_mod_lines( 'contact_hours' ) as $line ) {
+		$parts   = array_map( 'trim', explode( '|', $line, 2 ) );
+		$hours[] = array(
+			'days' => $parts[0],
+			'time' => isset( $parts[1] ) ? $parts[1] : '',
+		);
+	}
+
 	return array(
 		'hero'  => array(
-			'eyebrow' => __( 'Contact Us', 'taylormade365' ),
-			'title'   => __( 'Get Your Free Quote', 'taylormade365' ),
-			'text'    => __( 'Tell us a little about your property and the work you need, and we will get back to you within one working day. No obligation, no hard sell.', 'taylormade365' ),
+			'eyebrow' => tm365_mod( 'contact_eyebrow' ),
+			'title'   => tm365_mod( 'contact_title' ),
+			'text'    => tm365_mod( 'contact_text' ),
 		),
 		'form'  => array(
-			'title' => __( 'Send us an enquiry', 'taylormade365' ),
-			'text'  => __( 'Fields marked * are required.', 'taylormade365' ),
+			'title' => tm365_mod( 'contact_form_title' ),
+			'text'  => tm365_mod( 'contact_form_text' ),
 		),
-		// Placeholder hours: replace with the real ones.
-		'hours' => array(
-			array( 'days' => __( 'Monday to Friday', 'taylormade365' ), 'time' => __( '8:00am – 6:00pm', 'taylormade365' ) ),
-			array( 'days' => __( 'Saturday', 'taylormade365' ), 'time' => __( '9:00am – 1:00pm', 'taylormade365' ) ),
-			array( 'days' => __( 'Sunday', 'taylormade365' ), 'time' => __( 'Closed', 'taylormade365' ) ),
-		),
+		'hours' => $hours,
 		'area'  => array(
-			'title' => __( 'Areas we cover', 'taylormade365' ),
-			'text'  => __( 'Based in Wolverhampton, we work with homeowners, landlords and businesses across the West Midlands, including:', 'taylormade365' ),
-			'towns' => array( 'Wolverhampton', 'Walsall', 'Dudley', 'Cannock', 'Telford', 'Stafford', 'Bridgnorth', 'Birmingham' ),
+			'title' => tm365_mod( 'contact_area_title' ),
+			'text'  => tm365_mod( 'contact_area_text' ),
+			'towns' => tm365_mod_lines( 'contact_towns' ),
 		),
 	);
 }

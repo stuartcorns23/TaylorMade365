@@ -51,7 +51,7 @@ $tm365_info = tm365_site_info();
 		</div>
 
 		<div class="tm-footer__bottom">
-			<span>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> Taylormade365. <?php esc_html_e( 'All rights reserved.', 'taylormade365' ); ?></span>
+			<span>&copy; <?php echo esc_html( gmdate( 'Y' ) . ' ' . $tm365_info['copyright_name'] ); ?>. <?php esc_html_e( 'All rights reserved.', 'taylormade365' ); ?></span>
 			<span><?php echo esc_html( $tm365_info['tagline'] ); ?></span>
 			<?php foreach ( $tm365_info['legal_links'] as $tm365_link ) : ?>
 				<a href="<?php echo esc_url( $tm365_link['url'] ); ?>"><?php echo esc_html( $tm365_link['label'] ); ?></a>

@@ -101,6 +101,17 @@ function tm365_the_icon( $name, $args = array() ) {
 }
 
 /**
+ * The five <stop> elements of the brand rainbow gradient, in the colours set
+ * in the Customizer.
+ */
+function tm365_rainbow_stops() {
+	$offsets = array( 'red' => '0', 'orange' => '0.25', 'yellow' => '0.45', 'green' => '0.65', 'blue' => '1' );
+	foreach ( tm365_brand_colours() as $key => $colour ) {
+		printf( '<stop offset="%1$s" stop-color="%2$s"/>', esc_attr( $offsets[ $key ] ), esc_attr( $colour ) );
+	}
+}
+
+/**
  * Shared SVG gradient definitions, printed once after <body>.
  */
 function tm365_svg_defs() {
@@ -108,25 +119,13 @@ function tm365_svg_defs() {
 	<svg class="tm-svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
 		<defs>
 			<linearGradient id="tm365-grad" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22">
-				<stop offset="0" stop-color="#ff2a4d"/>
-				<stop offset="0.25" stop-color="#ff9a1f"/>
-				<stop offset="0.45" stop-color="#ffe21a"/>
-				<stop offset="0.65" stop-color="#3fd15a"/>
-				<stop offset="1" stop-color="#1e9bff"/>
+				<?php tm365_rainbow_stops(); ?>
 			</linearGradient>
 			<linearGradient id="tm365-grad-h" x1="0" y1="0" x2="1" y2="0">
-				<stop offset="0" stop-color="#ff2a4d"/>
-				<stop offset="0.25" stop-color="#ff9a1f"/>
-				<stop offset="0.45" stop-color="#ffe21a"/>
-				<stop offset="0.65" stop-color="#3fd15a"/>
-				<stop offset="1" stop-color="#1e9bff"/>
+				<?php tm365_rainbow_stops(); ?>
 			</linearGradient>
 			<linearGradient id="tm365-grad-logo" gradientUnits="userSpaceOnUse" x1="2" y1="0" x2="70" y2="0">
-				<stop offset="0" stop-color="#ff2a4d"/>
-				<stop offset="0.25" stop-color="#ff9a1f"/>
-				<stop offset="0.45" stop-color="#ffe21a"/>
-				<stop offset="0.65" stop-color="#3fd15a"/>
-				<stop offset="1" stop-color="#1e9bff"/>
+				<?php tm365_rainbow_stops(); ?>
 			</linearGradient>
 		</defs>
 	</svg>
