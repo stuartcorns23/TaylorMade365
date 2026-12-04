@@ -236,6 +236,7 @@ $tm365_common = array(
 				</ul>
 			</div>
 
+			<?php if ( $tm365_contact['hours'] ) : ?>
 			<div class="tm-contact-card">
 				<h2 class="tm-contact-card__title">
 					<?php tm365_the_icon( 'clock', array( 'gradient' => true, 'stroke' => 1.6 ) ); ?>
@@ -250,6 +251,7 @@ $tm365_common = array(
 					<?php endforeach; ?>
 				</dl>
 			</div>
+			<?php endif; ?>
 
 			<div class="tm-contact-card">
 				<h2 class="tm-contact-card__title">
@@ -257,11 +259,13 @@ $tm365_common = array(
 					<?php echo esc_html( $tm365_contact['area']['title'] ); ?>
 				</h2>
 				<p class="tm-contact-card__text"><?php echo esc_html( $tm365_contact['area']['text'] ); ?></p>
-				<ul class="tm-towns">
-					<?php foreach ( $tm365_contact['area']['towns'] as $tm365_town ) : ?>
-						<li><?php echo esc_html( $tm365_town ); ?></li>
-					<?php endforeach; ?>
-				</ul>
+				<?php if ( $tm365_contact['area']['towns'] ) : ?>
+					<ul class="tm-towns">
+						<?php foreach ( $tm365_contact['area']['towns'] as $tm365_town ) : ?>
+							<li><?php echo esc_html( $tm365_town ); ?></li>
+						<?php endforeach; ?>
+					</ul>
+				<?php endif; ?>
 			</div>
 		</aside>
 	</div>

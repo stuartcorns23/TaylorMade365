@@ -1,12 +1,11 @@
 <?php
 /**
- * Hardcoded site and homepage content.
+ * Site and homepage content.
  *
- * Every piece of homepage copy lives here, grouped by section, and the template
- * parts in template-parts/home/ only read from these arrays. To make the page
- * dynamic later, change these functions to pull from ACF fields, the
- * Customizer or a CPT and return the same array shape: the templates will not
- * need to change.
+ * Every piece of homepage copy is read here, grouped by section, and the
+ * template parts in template-parts/home/ only read from these arrays. The
+ * values come from Appearance > Customize > Taylor Made 365 (see
+ * inc/customizer.php), which holds the original copy as defaults.
  *
  * @package TaylorMade365
  */
@@ -21,23 +20,91 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return array
  */
 function tm365_site_info() {
-	return array(
-		'phone'         => '01902 288326',
-		'phone_tagline' => __( 'Get a free quote today', 'taylormade365' ),
-		'email'         => 'info@taylormade365.co.uk',
-		'location'      => __( 'Wolverhampton, West Midlands', 'taylormade365' ),
-		'tagline'       => __( 'Property Maintenance & Building Contractors', 'taylormade365' ),
-		'footer_script' => __( 'Building better tomorrows', 'taylormade365' ),
-		'socials'       => array(
-			array( 'icon' => 'facebook', 'label' => 'Facebook', 'url' => '#' ),
-			array( 'icon' => 'instagram', 'label' => 'Instagram', 'url' => '#' ),
-			array( 'icon' => 'x', 'label' => 'X', 'url' => '#' ),
-		),
-		'legal_links'   => array(
-			array( 'label' => __( 'Privacy Policy', 'taylormade365' ), 'url' => home_url( '/privacy-policy/' ) ),
-			array( 'label' => __( 'Terms & Conditions', 'taylormade365' ), 'url' => home_url( '/terms-and-conditions/' ) ),
-		),
+	$socials = array();
+	$labels  = array(
+		'facebook'  => 'Facebook',
+		'instagram' => 'Instagram',
+		'x'         => 'X',
+		'linkedin'  => 'LinkedIn',
+		'whatsapp'  => 'WhatsApp',
 	);
+	foreach ( $labels as $icon => $label ) {
+		$url = tm365_mod_url( 'social_' . $icon );
+		if ( '' !== $url ) {
+			$socials[] = array( 'icon' => $icon, 'label' => $label, 'url' => $url );
+		}
+	}
+
+	return array(
+		'phone'          => tm365_mod( 'phone' ),
+		'phone_tagline'  => tm365_mod( 'phone_tagline' ),
+		'email'          => tm365_mod( 'email' ),
+		'location'       => tm365_mod( 'location' ),
+		'tagline'        => tm365_mod( 'tagline' ),
+		'footer_script'  => tm365_mod( 'footer_script' ),
+		'copyright_name' => tm365_mod( 'copyright_name' ),
+		'socials'        => $socials,
+		'legal_links'    => tm365_legal_links(),
+	);
+}
+
+/**
+ * Footer legal links: the Footer Legal Menu when one is assigned, otherwise
+ * the Privacy Policy and Terms links from the Customizer.
+ *
+ * @return array[] { label, url }
+ */
+function tm365_legal_links() {
+	$links     = array();
+	$locations = get_nav_menu_locations();
+
+	if ( ! empty( $locations['footer'] ) ) {
+		$items = wp_get_nav_menu_items( $locations['footer'] );
+		foreach ( (array) $items as $item ) {
+			if ( empty( $item->menu_item_parent ) ) {
+				$links[] = array( 'label' => $item->title, 'url' => $item->url );
+			}
+		}
+		if ( $links ) {
+			return $links;
+		}
+	}
+
+	$defaults = array(
+		'privacy_url' => __( 'Privacy Policy', 'taylormade365' ),
+		'terms_url'   => __( 'Terms & Conditions', 'taylormade365' ),
+	);
+	foreach ( $defaults as $key => $label ) {
+		$url = tm365_mod_url( $key );
+		if ( '' !== $url ) {
+			$links[] = array( 'label' => $label, 'url' => $url );
+		}
+	}
+	return $links;
+}
+
+/**
+ * Numbered icon/title/text tiles from the Customizer. Tiles with no title
+ * are left out.
+ *
+ * @param string $prefix Field prefix: 'service' or 'value'.
+ * @param int    $count  Number of tiles.
+ * @return array[]
+ */
+function tm365_mod_tiles( $prefix, $count ) {
+	$tiles = array();
+	for ( $n = 1; $n <= $count; $n++ ) {
+		$title = trim( (string) tm365_mod( "{$prefix}_{$n}_title" ) );
+		if ( '' === $title ) {
+			continue;
+		}
+		$tiles[] = array(
+			'icon'  => tm365_mod( "{$prefix}_{$n}_icon" ),
+			'title' => $title,
+			'text'  => tm365_mod( "{$prefix}_{$n}_text" ),
+		);
+	}
+	return $tiles;
 }
 
 /**
@@ -46,105 +113,61 @@ function tm365_site_info() {
  * @return array
  */
 function tm365_home_content() {
+	$hero_image = tm365_mod_image( 'hero_image' );
+
+	$buttons = array(
+		array( 'label' => tm365_mod( 'hero_button_1_label' ), 'url' => tm365_mod_url( 'hero_button_1_url', tm365_contact_url() ), 'style' => 'primary' ),
+		array( 'label' => tm365_mod( 'hero_button_2_label' ), 'url' => tm365_mod_url( 'hero_button_2_url', '#services' ), 'style' => 'outline' ),
+	);
+	$buttons = array_values(
+		array_filter(
+			$buttons,
+			function ( $button ) {
+				return '' !== trim( (string) $button['label'] );
+			}
+		)
+	);
+
+	$why_images = array();
+	for ( $n = 1; $n <= 4; $n++ ) {
+		$why_images[] = tm365_mod_image( "why_image_{$n}", 'large' );
+	}
+
 	return array(
 		'hero'     => array(
-			'eyebrow'   => __( 'Property Maintenance & Building Contractors', 'taylormade365' ),
-			'title'     => __( 'Keeping Your Property in Top Condition', 'taylormade365' ),
-			'text'      => __( 'From small repairs to full renovations, Taylormade365 provides reliable, high-quality property maintenance and building services across the West Midlands.', 'taylormade365' ),
-			'image'     => tm365_image( 'hero-house.jpg' ),
-			'image_alt' => __( 'Modern house extension with large glass doors lit up at dusk', 'taylormade365' ),
-			'buttons'   => array(
-				array( 'label' => __( 'Get a Quote', 'taylormade365' ), 'url' => tm365_contact_url(), 'style' => 'primary' ),
-				array( 'label' => __( 'Our Services', 'taylormade365' ), 'url' => '#services', 'style' => 'outline' ),
-			),
+			'eyebrow'   => tm365_mod( 'hero_eyebrow' ),
+			'title'     => tm365_mod( 'hero_title' ),
+			'text'      => tm365_mod( 'hero_text' ),
+			'image'     => $hero_image['src'],
+			'image_alt' => $hero_image['alt'],
+			'buttons'   => $buttons,
 		),
 
 		'services' => array(
-			'eyebrow' => __( 'Our Services', 'taylormade365' ),
-			'title'   => __( 'Total Property Solutions', 'taylormade365' ),
-			'text'    => __( 'We offer a complete range of property maintenance and building services, covering everything from everyday repairs to major renovations.', 'taylormade365' ),
-			'items'   => array(
-				array(
-					'icon'  => 'house',
-					'title' => __( 'General Maintenance', 'taylormade365' ),
-					'text'  => __( 'Keeping your property safe, functional and looking its best.', 'taylormade365' ),
-				),
-				array(
-					'icon'  => 'wrench',
-					'title' => __( 'Repairs & Improvements', 'taylormade365' ),
-					'text'  => __( 'From minor fixes to bigger upgrades, we\'ve got it covered.', 'taylormade365' ),
-				),
-				array(
-					'icon'  => 'bricks',
-					'title' => __( 'Building Work', 'taylormade365' ),
-					'text'  => __( 'Extensions, conversions and structural work carried out to the highest standards.', 'taylormade365' ),
-				),
-				array(
-					'icon'  => 'roller',
-					'title' => __( 'Decorating', 'taylormade365' ),
-					'text'  => __( 'Professional interior and exterior decorating for a fresh new look.', 'taylormade365' ),
-				),
-				array(
-					'icon'  => 'droplet',
-					'title' => __( 'Plumbing & Electrical', 'taylormade365' ),
-					'text'  => __( 'Qualified and trusted trades for all your plumbing and electrical needs.', 'taylormade365' ),
-				),
-				array(
-					'icon'  => 'leaf',
-					'title' => __( 'External Works', 'taylormade365' ),
-					'text'  => __( 'Fencing, decking, patios, driveways and more.', 'taylormade365' ),
-				),
-			),
+			'eyebrow' => tm365_mod( 'services_eyebrow' ),
+			'title'   => tm365_mod( 'services_title' ),
+			'text'    => tm365_mod( 'services_text' ),
+			'items'   => tm365_mod_tiles( 'service', 6 ),
 		),
 
 		'why'      => array(
-			'eyebrow'   => __( 'Why Choose Taylormade365', 'taylormade365' ),
-			'title'     => __( 'Quality Work. Trusted Service. Every Time.', 'taylormade365' ),
-			'checklist' => array(
-				__( 'Experienced & skilled team', 'taylormade365' ),
-				__( 'High standards of workmanship', 'taylormade365' ),
-				__( 'Reliable and on time', 'taylormade365' ),
-				__( 'Competitive pricing', 'taylormade365' ),
-				__( 'Domestic & commercial work', 'taylormade365' ),
-				__( 'Fully insured', 'taylormade365' ),
-			),
-			'script'    => __( 'Your property is our priority', 'taylormade365' ),
-			'images'    => array(
-				array( 'src' => tm365_image( 'why-kitchen.jpg' ), 'alt' => __( 'Fitted kitchen with a large island', 'taylormade365' ) ),
-				array( 'src' => tm365_image( 'why-garden-room.jpg' ), 'alt' => __( 'Brick garden room extension', 'taylormade365' ) ),
-				array( 'src' => tm365_image( 'why-bathroom.jpg' ), 'alt' => __( 'Modern tiled bathroom', 'taylormade365' ) ),
-				array( 'src' => tm365_image( 'why-driveway.jpg' ), 'alt' => __( 'Block paved driveway', 'taylormade365' ) ),
-			),
+			'eyebrow'   => tm365_mod( 'why_eyebrow' ),
+			'title'     => tm365_mod( 'why_title' ),
+			'checklist' => tm365_mod_lines( 'why_checklist' ),
+			'script'    => tm365_mod( 'why_script' ),
+			'images'    => $why_images,
 		),
 
-		'values'   => array(
-			array(
-				'icon'  => 'shield-check',
-				'title' => __( 'Reliable & Professional', 'taylormade365' ),
-				'text'  => __( 'We turn up, do the job right and leave no mess.', 'taylormade365' ),
-			),
-			array(
-				'icon'  => 'users',
-				'title' => __( 'Local & Trusted', 'taylormade365' ),
-				'text'  => __( 'Proud to work with homeowners, landlords and businesses across the West Midlands.', 'taylormade365' ),
-			),
-			array(
-				'icon'  => 'clock',
-				'title' => __( 'Flexible & Responsive', 'taylormade365' ),
-				'text'  => __( 'We work around your schedule to keep disruption to a minimum.', 'taylormade365' ),
-			),
-			array(
-				'icon'  => 'thumbs-up',
-				'title' => __( 'Customer Focused', 'taylormade365' ),
-				'text'  => __( 'Your satisfaction is at the heart of everything we do.', 'taylormade365' ),
-			),
-		),
+		'values'   => tm365_mod_tiles( 'value', 4 ),
 
 		'cta'      => array(
-			'title'     => __( 'Need a reliable property maintenance and building contractor?', 'taylormade365' ),
-			'text'      => __( 'Get in touch today for a free, no-obligation quote.', 'taylormade365' ),
-			'image'     => tm365_image( 'cta-tools.jpg' ),
-			'button'    => array( 'label' => __( 'Contact Us', 'taylormade365' ), 'url' => tm365_contact_url() ),
+			'title'  => tm365_mod( 'cta_title' ),
+			'text'   => tm365_mod( 'cta_text' ),
+			'image'  => tm365_mod_image( 'cta_image', 'large' )['src'],
+			'button' => array(
+				'label' => tm365_mod( 'cta_button_label' ),
+				'url'   => tm365_mod_url( 'cta_button_url', tm365_contact_url() ),
+			),
 		),
 	);
 }
