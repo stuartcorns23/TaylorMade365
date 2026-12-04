@@ -52,6 +52,9 @@ function tm365_icon_paths() {
 		'instagram'    => '<rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".6"/>',
 		'x'            => '<path d="M5 4h4l10 16h-4z"/><path d="M19 4l-6 6.8M5 20l6-6.8"/>',
 		'linkedin'     => '<rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M8 10.5V16M8 7.6v.1M11.5 16v-5.5M11.5 13a2.5 2.5 0 0 1 5 0v3"/>',
+		'tiktok'       => '<path d="M14 3v11.5a4 4 0 1 1-4-4"/><path d="M14 3c.4 2.8 2.3 4.6 5 4.8"/>',
+		'youtube'      => '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.2 5 2.8-5 2.8z"/>',
+		'pinterest'    => '<circle cx="12" cy="12" r="9"/><path d="M11 8.5c3-1 5.5.6 5 3.3-.4 2.2-2.4 3.3-4 2.4"/><path d="m11.4 10.5-2.4 10"/>',
 		'whatsapp'     => '<path d="M4 20l1.2-4.1A8.3 8.3 0 1 1 8.4 19z"/><path d="M9 8.6c0 3.3 3 6.4 6.4 6.4l1-1.3-1.9-1-1 .8a5 5 0 0 1-2.2-2.2l.8-1-1-1.9z"/>',
 	);
 }

@@ -36,7 +36,7 @@ $tm365_info = tm365_site_info();
 				<ul class="tm-social">
 					<?php foreach ( $tm365_info['socials'] as $tm365_social ) : ?>
 						<li>
-							<a href="<?php echo esc_url( $tm365_social['url'] ); ?>" aria-label="<?php echo esc_attr( $tm365_social['label'] ); ?>">
+							<a href="<?php echo esc_url( $tm365_social['url'] ); ?>" target="_blank" rel="noopener me" aria-label="<?php echo esc_attr( $tm365_social['label'] ); ?>">
 								<?php tm365_the_icon( $tm365_social['icon'] ); ?>
 							</a>
 						</li>

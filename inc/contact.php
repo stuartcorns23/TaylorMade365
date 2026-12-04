@@ -21,32 +21,25 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * Contact page copy, from Appearance > Customize > Taylor Made 365 > Contact
- * Page. The template only reads this array.
+ * Page, and opening hours from the Business Details plugin. The template only
+ * reads this array.
  *
  * @return array
  */
 function tm365_contact_content() {
-	$hours = array();
-	foreach ( tm365_mod_lines( 'contact_hours' ) as $line ) {
-		$parts   = array_map( 'trim', explode( '|', $line, 2 ) );
-		$hours[] = array(
-			'days' => $parts[0],
-			'time' => isset( $parts[1] ) ? $parts[1] : '',
-		);
-	}
-
 	return array(
-		'hero'  => array(
+		'hero'       => array(
 			'eyebrow' => tm365_mod( 'contact_eyebrow' ),
 			'title'   => tm365_mod( 'contact_title' ),
 			'text'    => tm365_mod( 'contact_text' ),
 		),
-		'form'  => array(
+		'form'       => array(
 			'title' => tm365_mod( 'contact_form_title' ),
 			'text'  => tm365_mod( 'contact_form_text' ),
 		),
-		'hours' => $hours,
-		'area'  => array(
+		'hours'      => tm365_bd_hours(),
+		'hours_note' => tm365_bd_hours_note(),
+		'area'       => array(
 			'title' => tm365_mod( 'contact_area_title' ),
 			'text'  => tm365_mod( 'contact_area_text' ),
 			'towns' => tm365_mod_lines( 'contact_towns' ),

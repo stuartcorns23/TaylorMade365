@@ -219,6 +219,15 @@ $tm365_common = array(
 							<a class="tm-contact-list__phone" href="<?php echo esc_attr( tm365_tel( $tm365_info['phone'] ) ); ?>"><?php echo esc_html( $tm365_info['phone'] ); ?></a>
 						</span>
 					</li>
+					<?php if ( $tm365_info['mobile'] ) : ?>
+						<li>
+							<span class="tm-contact-list__icon"><?php tm365_the_icon( 'phone', array( 'gradient' => true, 'stroke' => 1.6 ) ); ?></span>
+							<span>
+								<small><?php esc_html_e( 'Mobile', 'taylormade365' ); ?></small>
+								<a href="<?php echo esc_attr( tm365_tel( $tm365_info['mobile'] ) ); ?>"><?php echo esc_html( $tm365_info['mobile'] ); ?></a>
+							</span>
+						</li>
+					<?php endif; ?>
 					<li>
 						<span class="tm-contact-list__icon"><?php tm365_the_icon( 'mail', array( 'gradient' => true, 'stroke' => 1.6 ) ); ?></span>
 						<span>
@@ -229,8 +238,13 @@ $tm365_common = array(
 					<li>
 						<span class="tm-contact-list__icon"><?php tm365_the_icon( 'map-pin', array( 'gradient' => true, 'stroke' => 1.6 ) ); ?></span>
 						<span>
-							<small><?php esc_html_e( 'Based in', 'taylormade365' ); ?></small>
-							<?php echo esc_html( $tm365_info['location'] ); ?>
+							<?php if ( $tm365_info['address'] ) : ?>
+								<small><?php esc_html_e( 'Find us', 'taylormade365' ); ?></small>
+								<?php echo implode( '<br>', array_map( 'esc_html', $tm365_info['address'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- each line escaped. ?>
+							<?php else : ?>
+								<small><?php esc_html_e( 'Based in', 'taylormade365' ); ?></small>
+								<?php echo esc_html( $tm365_info['location'] ); ?>
+							<?php endif; ?>
 						</span>
 					</li>
 				</ul>
@@ -250,6 +264,9 @@ $tm365_common = array(
 						</div>
 					<?php endforeach; ?>
 				</dl>
+				<?php if ( $tm365_contact['hours_note'] ) : ?>
+					<p class="tm-contact-card__text tm-hours__note"><?php echo nl2br( esc_html( $tm365_contact['hours_note'] ) ); ?></p>
+				<?php endif; ?>
 			</div>
 			<?php endif; ?>
 
