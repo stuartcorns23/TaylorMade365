@@ -2563,7 +2563,7 @@ textarea.tm-field__input {
 	overflow-x: clip;
 }
 
-.tm-page-body--default .tm-page-body__content {
+.tm-page-body--narrow .tm-page-body__content {
 	max-width: 780px;
 	margin: 0 auto;
 }
@@ -2584,14 +2584,14 @@ textarea.tm-field__input {
 
 /* Wide and full-width blocks break out of the reading column. */
 
-.tm-page-body--default .tm-prose > .alignwide {
+.tm-page-body--narrow .tm-prose > .alignwide {
 	width: var(--tm-wide);
 	max-width: none;
 	margin-left: calc(50% - var(--tm-wide) / 2);
 	margin-right: calc(50% - var(--tm-wide) / 2);
 }
 
-.tm-page-body--default .tm-prose > .alignfull,
+.tm-page-body--narrow .tm-prose > .alignfull,
 .tm-page-body--wide .tm-prose > .alignfull {
 	width: 100vw;
 	max-width: none;
